@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>view</title>
+    <style>
+        .story-view{
+            width:100%;
+            height:500px;
+            background: #000;
+            border-radius: 6px;
+            overflow: hidden;
+            object-fit: cover;
+        }
+        .story-view video{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <div class="story-view">
+    {% if story.is_video %}
+        <video controls autoplay>
+            <source src="{{ story.media.url }}" type="video/mp4">
+            not supported
+        </video>
+    {% else %}
+        <img src="{{ story.media.url }}">
+    {% endif %}
+</div>
+</body>
+</html>

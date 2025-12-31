@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>add story</title>
+</head>
+<body>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="preview">
+        <span>Select media</span>
+        </div>
+        <input type="file" name="media" accept="image/*,video/*" required>
+        <button type="submit">upload story</button>
+    </form>
+    <script>
+        const input = document.querySelector('input[type="file"]');
+        const preview = document.getElementById('preview');
+
+        input.addEventListener('change',function(){
+            preview.innerText = "";
+            const file = this.files[0];
+            if (!file) return;
+
+            const url = URL.createObjectURL(file);
+
+            if(file.type.startsWith('image')){
+                const img = document.createElement('img');
+                img.src = url;
+                preview.appendChild(img);
+            }else if(file.type.startsWith('video')){
+                const video = document.createElement('video');
+                video.src = url;
+                video.controls = true;
+                preview.appendChild(video);
+            }
+        });
+    </script>
+</body>
+</html>

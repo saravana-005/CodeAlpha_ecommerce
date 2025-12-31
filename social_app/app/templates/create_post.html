@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>create post</title>
+</head>
+<body>
+    <form method="POST" enctype="multipart/form-data">
+        {%csrf_token%}
+        <textarea name="content" placeholder="what's on your mind?"></textarea>
+        <input type="file" name="media">
+        <button type="submit">Post</button>
+    </form>
+</body>
+</html>
